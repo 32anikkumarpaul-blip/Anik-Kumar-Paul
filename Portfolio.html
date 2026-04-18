@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anik Kumar Paul — Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Fira+Code:wght@300;400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* ─── CSS VARIABLES ─────────────────────────────── */
+    :root {
+      --bg:        #0a0e17;
+      --bg2:       #0f1521;
+      --bg3:       #141c2e;
+      --panel:     #1a2238;
+      --border:    #1e2d4a;
+      --accent:    #00d4b4;
+      --accent2:   #0099ff;
+      --gold:      #f5c842;
+      --text:      #e8edf5;
+      --muted:     #7a8ba6;
+      --white:     #ffffff;
+      --radius:    12px;
+      --radius-lg: 20px;
+      --shadow:    0 8px 40px rgba(0,212,180,0.08);
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
+    code, .mono { font-family: 'Fira Code', monospace; }
+
+    a { color: var(--accent); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--accent2); }
+
+    /* ─── ANNOUNCEMENT BANNER ───────────────────────── */
+    #announcement {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: var(--bg);
+      text-align: center;
+      padding: 10px 48px 10px 16px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      animation: slideDown 0.6s ease 0.5s both;
+    }
+    #announcement .ann-icon { margin-right: 8px; }
+    #ann-close {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: var(--bg); font-size: 1.1rem; line-height: 1; opacity: 0.7;
+    }
+    #ann-close:hover { opacity: 1; }
+
+    /* ─── NAVBAR ────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 40px; left: 0; right: 0;
+      z-index: 900;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      background: rgba(10,14,23,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,212,180,0.1);
+      transition: top var(--transition);
+    }
+    nav.no-banner { top: 0; }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex; gap: 6px; list-style: none; align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+      background: rgba(0,212,180,0.08);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--bg) !important;
+      border-radius: 8px;
+      padding: 8px 16px !important;
+      font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: var(--accent2) !important; color: var(--white) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* ─── MAIN WRAPPER ──────────────────────────────── */
+    main { padding-top: 104px; }
+
+    /* ─── SECTION BASE ──────────────────────────────── */
+    section {
+      padding: 90px 8%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::after {
+      content: '';
+      display: inline-block;
+      width: 40px; height: 1px;
+      background: var(--accent);
+      opacity: 0.4;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 50px;
+      line-height: 1.15;
+    }
+
+    /* ─── HERO ──────────────────────────────────────── */
+    #hero {
+      min-height: calc(100vh - 104px);
+      display: flex;
+      align-items: center;
+      padding: 40px 8%;
+      position: relative;
+      overflow: hidden;
+      max-width: unset;
+    }
+
+    /* Animated grid background */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,180,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,180,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridPan 20s linear infinite;
+    }
+
+    /* Glow blobs */
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .hero-glow-1 {
+      width: 500px; height: 500px;
+      background: var(--accent);
+      top: -100px; right: -100px;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero-glow-2 {
+      width: 350px; height: 350px;
+      background: var(--accent2);
+      bottom: 50px; left: 20%;
+      animation: pulse 8s ease-in-out infinite reverse;
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,212,180,0.1);
+      border: 1px solid rgba(0,212,180,0.25);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.0;
+      margin-bottom: 12px;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+    .hero-name .accent-line {
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-title {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 32px;
+      animation: fadeUp 0.6s ease 0.2s both;
+      max-width: 540px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-quote {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      font-family: 'Syne', sans-serif;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 40px;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      border: none; cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover {
+      background: var(--accent2);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,153,255,0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 13px 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-socials {
+      display: flex; gap: 14px; margin-top: 32px;
+      animation: fadeUp 0.6s ease 0.5s both;
+    }
+    .hero-socials a {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: all var(--transition);
+    }
+    .hero-socials a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,212,180,0.08);
+      transform: translateY(-3px);
+    }
+
+    /* ─── BIO ───────────────────────────────────────── */
+    #bio {
+      background: var(--bg2);
+      max-width: unset;
+      padding: 70px 8%;
+    }
+    .bio-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .bio-stats {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      transition: all var(--transition);
+    }
+    .stat-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .bio-text .section-label { margin-bottom: 8px; }
+    .bio-text h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+    .bio-text p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    /* ─── EDUCATION ─────────────────────────────────── */
+    .edu-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .edu-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .edu-card:hover {
+      border-color: rgba(0,212,180,0.35);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,212,180,0.1);
+    }
+    .edu-icon {
+      width: 48px; height: 48px;
+      background: rgba(0,212,180,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .edu-card h3 {
+      font-size: 1rem; font-weight: 700;
+      color: var(--white); margin-bottom: 6px;
+    }
+    .edu-card .edu-degree {
+      font-size: 0.82rem; color: var(--muted);
+      margin-bottom: 14px; line-height: 1.4;
+    }
+    .edu-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0,212,180,0.08);
+      border: 1px solid rgba(0,212,180,0.2);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-right: 8px; margin-bottom: 8px;
+    }
+    .edu-year {
+      font-size: 0.78rem; color: var(--muted);
+      margin-top: 10px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* ─── SKILLS ────────────────────────────────────── */
+    #skills { background: var(--bg2); max-width: unset; padding: 90px 8%; }
+    .skills-inner { max-width: 1200px; margin: 0 auto; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .skill-group {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      transition: all var(--transition);
+    }
+    .skill-group:hover {
+      border-color: rgba(0,212,180,0.3);
+      box-shadow: var(--shadow);
+    }
+    .skill-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .skill-group-title i {
+      width: 30px; height: 30px;
+      background: rgba(0,212,180,0.1);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .skill-bar-item { margin-bottom: 16px; }
+    .skill-bar-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px;
+    }
+    .skill-bar-name {
+      font-size: 0.85rem; color: var(--text); font-weight: 400;
+    }
+    .skill-bar-pct {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem; color: var(--muted);
+    }
+    .skill-bar-track {
+      height: 5px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      background: rgba(0,212,180,0.06);
+      border: 1px solid rgba(0,212,180,0.15);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      color: var(--text);
+      transition: all var(--transition);
+    }
+    .skill-tag:hover {
+      background: rgba(0,212,180,0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ─── ACCORDION / COLLAPSIBLE ───────────────────── */
+    .accordion {
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .acc-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .acc-item.open, .acc-item:hover {
+      border-color: rgba(0,212,180,0.35);
+    }
+    .acc-item.open {
+      box-shadow: 0 8px 30px rgba(0,212,180,0.08);
+    }
+
+    .acc-header {
+      display: flex; align-items: center; gap: 16px;
+      padding: 22px 26px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .acc-icon-box {
+      width: 42px; height: 42px;
+      background: rgba(0,212,180,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--accent);
+      flex-shrink: 0;
+    }
+    .acc-meta { flex: 1; }
+    .acc-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--white);
+    }
+    .acc-subtitle {
+      font-size: 0.8rem; color: var(--muted); margin-top: 2px;
+    }
+    .acc-date {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem; color: var(--muted);
+      text-align: right;
+      flex-shrink: 0;
+      margin-right: 14px;
+    }
+    .acc-chevron {
+      color: var(--muted); font-size: 0.85rem;
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+    .acc-item.open .acc-chevron { transform: rotate(180deg); color: var(--accent); }
+
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), padding var(--transition);
+    }
+    .acc-item.open .acc-body { max-height: 700px; }
+
+    .acc-content {
+      padding: 0 26px 26px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      margin-top: 0;
+    }
+    .acc-content ul {
+      list-style: none; display: flex; flex-direction: column; gap: 10px;
+    }
+    .acc-content ul li {
+      display: flex; align-items: flex-start; gap: 10px;
+      color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+    }
+    .acc-content ul li::before {
+      content: '→';
+      color: var(--accent); flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag {
+      background: rgba(0,153,255,0.08);
+      border: 1px solid rgba(0,153,255,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem; color: var(--accent2);
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* ─── RESEARCH CARD ─────────────────────────────── */
+    .research-card {
+      background: linear-gradient(135deg, var(--panel) 0%, rgba(0,212,180,0.06) 100%);
+      border: 1px solid rgba(0,212,180,0.25);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .research-card::before {
+      content: '"';
+      position: absolute;
+      top: -20px; right: 30px;
+      font-size: 12rem;
+      line-height: 1;
+      color: rgba(0,212,180,0.04);
+      font-family: 'Syne', sans-serif;
+      pointer-events: none;
+    }
+    .research-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 20px 60px rgba(0,212,180,0.12);
+      transform: translateY(-4px);
+    }
+    .research-card h3 {
+      font-size: 1.25rem;
+      color: var(--white);
+      margin: 16px 0 12px;
+    }
+    .research-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ─── ACHIEVEMENTS ──────────────────────────────── */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .ach-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex; gap: 18px; align-items: flex-start;
+      transition: all var(--transition);
+    }
+    .ach-card:hover {
+      border-color: rgba(0,212,180,0.35);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .ach-card.gold { border-color: rgba(245,200,66,0.25); }
+    .ach-card.gold:hover { border-color: var(--gold); box-shadow: 0 12px 40px rgba(245,200,66,0.1); }
+    .ach-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .ach-icon.gold-bg { background: rgba(245,200,66,0.1); color: var(--gold); }
+    .ach-icon.blue-bg { background: rgba(0,153,255,0.1); color: var(--accent2); }
+    .ach-icon.teal-bg { background: rgba(0,212,180,0.1); color: var(--accent); }
+    .ach-card h4 { font-size: 0.95rem; color: var(--white); margin-bottom: 4px; }
+    .ach-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ─── CONTACT / FOOTER ──────────────────────────── */
+    #contact {
+      background: var(--bg2);
+      max-width: unset;
+      padding: 90px 8% 0;
+    }
+    .contact-inner {
+      max-width: 1200px; margin: 0 auto;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 80px;
+      align-items: center;
+    }
+    .contact-info h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800; color: var(--white);
+      margin-bottom: 16px;
+    }
+    .contact-info p {
+      color: var(--muted); margin-bottom: 32px;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 14px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 14px;
+      color: var(--muted);
+      transition: color var(--transition);
+      font-size: 0.9rem;
+    }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link i {
+      width: 40px; height: 40px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: var(--accent);
+      transition: all var(--transition);
+    }
+    .contact-link:hover i {
+      background: rgba(0,212,180,0.1);
+      border-color: var(--accent);
+    }
+
+    .availability-box {
+      background: var(--panel);
+      border: 1px solid rgba(0,212,180,0.2);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+    .availability-box h3 {
+      font-size: 1.2rem; color: var(--white); margin-bottom: 12px;
+    }
+    .availability-box p {
+      color: var(--muted); font-size: 0.88rem; margin-bottom: 24px;
+    }
+    .avail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .avail-tag {
+      background: rgba(0,212,180,0.08);
+      border: 1px solid rgba(0,212,180,0.2);
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+    .pulse-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-right: 8px;
+      animation: pulseAnim 2s ease-in-out infinite;
+    }
+
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 28px 8%;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-left { font-size: 0.82rem; color: var(--muted); }
+    .footer-left strong { color: var(--text); }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a {
+      color: var(--muted); font-size: 0.82rem;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to   { transform: translateY(0); }
+    }
+    @keyframes gridPan {
+      from { background-position: 0 0; }
+      to   { background-position: 60px 60px; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.12; }
+      50%       { transform: scale(1.1); opacity: 0.2; }
+    }
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,212,180,0.4); }
+      50%       { opacity: 0.6; box-shadow: 0 0 0 6px rgba(0,212,180,0); }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      .edu-row,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .bio-inner,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 104px; left: 0; right: 0;
+        background: var(--bg2);
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        z-index: 800;
+        gap: 4px;
+      }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 60px 5%; }
+      .hero-btns { flex-direction: column; }
+      .hero-glow-1, .hero-glow-2 { display: none; }
+    }
+
+    /* ─── BACK TO TOP ─────────────────────────────────── */
+    #back-top {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 44px; height: 44px;
+      background: var(--accent);
+      color: var(--bg);
+      border: none; border-radius: 10px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      opacity: 0; pointer-events: none;
+      transition: all var(--transition);
+      z-index: 500;
+    }
+    #back-top.show { opacity: 1; pointer-events: all; }
+    #back-top:hover { background: var(--accent2); transform: translateY(-3px); }
+  </style>
+</head>
+<body>
+
+  <!-- ─── ANNOUNCEMENT BANNER ─────────────────────── -->
+  <div id="announcement">
+    <span class="ann-icon">📡</span>
+    Open to Internships &amp; Entry-Level Roles in Supply Chain Analytics &amp; Operations
+    <button id="ann-close" aria-label="Close announcement">✕</button>
+  </div>
+
+  <!-- ─── NAVBAR ──────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-logo">AK<span>.</span>Paul</div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#bio">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#achievements">Awards</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ─── HERO ────────────────────────────────────── -->
+    <section id="hero">
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulseAnim 2s infinite;"></span>
+          Available for Opportunities
+        </div>
+        <h1 class="hero-name">
+          Anik Kumar<br>
+          <span class="accent-line">Paul</span>
+        </h1>
+        <p class="hero-title">
+          Industrial &amp; Production Engineering Student at BUET &nbsp;·&nbsp;
+          Supply Chain &amp; Data Analytics Enthusiast
+        </p>
+        <blockquote class="hero-quote">
+          "You can't manage what you can't measure — and you can't improve what you don't analyze."
+        </blockquote>
+        <div class="hero-btns">
+          <a class="btn-primary" href="Anik_Kumar_Paul_CV.pdf" download>
+            <i class="fa-solid fa-download"></i> Download CV
+          </a>
+          <a class="btn-secondary" href="#contact">
+            <i class="fa-solid fa-paper-plane"></i> Get in Touch
+          </a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://linkedin.com/in/anik32" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:32anikkumarpaul@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── BIO ──────────────────────────────────────── -->
+    <div id="bio" style="background:var(--bg2);">
+      <div class="bio-inner" style="max-width:1200px;margin:0 auto;padding:70px 0;">
+        <div class="bio-stats reveal">
+          <div class="stat-card">
+            <div class="stat-num">3.31</div>
+            <div class="stat-label">CGPA / 4.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">2026</div>
+            <div class="stat-label">Expected Graduation</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">70%</div>
+            <div class="stat-label">ISCEA Scholarship</div>
+          </div>
+        </div>
+        <div class="bio-text reveal">
+          <div class="section-label">About Me</div>
+          <h2>Turning data into<br>operational clarity.</h2>
+          <p>
+            I'm an Industrial &amp; Production Engineering student at BUET, specializing in Supply Chain
+            Optimization, Operations Research, and Data Analytics. With hands-on experience at COATS
+            Bangladesh and proficiency in Python and Excel, I bridge the gap between engineering
+            principles and data-driven decision-making. I'm passionate about building efficient
+            systems and solving real-world logistics challenges — one dataset at a time.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── EDUCATION ────────────────────────────────── -->
+    <section id="education">
+      <div class="section-label">Academic Journey</div>
+      <h2 class="section-title">Education</h2>
+      <div class="edu-row">
+
+        <div class="edu-card reveal">
+          <div class="edu-icon"><i class="fa-solid fa-school"></i></div>
+          <h3>Police Lines School &amp; College</h3>
+          <div class="edu-degree">Secondary School Certificate (SSC)</div>
+          <span class="edu-badge"><i class="fa-solid fa-star" style="font-size:0.6rem"></i> GPA 5.00 / 5.00</span>
+          <div class="edu-year">📅 Jan 2016 – Feb 2018 · Bogura</div>
+        </div>
+
+        <div class="edu-card reveal" style="transition-delay:0.1s">
+          <div class="edu-icon"><i class="fa-solid fa-building-columns"></i></div>
+          <h3>Govt. Azizul Haque College</h3>
+          <div class="edu-degree">Higher Secondary Certificate (HSC)</div>
+          <span class="edu-badge"><i class="fa-solid fa-star" style="font-size:0.6rem"></i> GPA 5.00 / 5.00</span>
+          <div class="edu-year">📅 Aug 2018 – Dec 2020 · Bogura</div>
+        </div>
+
+        <div class="edu-card reveal" style="transition-delay:0.2s">
+          <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>BUET</h3>
+          <div class="edu-degree">BSc in Industrial &amp; Production Engineering (IPE)</div>
+          <span class="edu-badge"><i class="fa-solid fa-chart-line" style="font-size:0.6rem"></i> CGPA 3.31 / 4.00</span>
+          <div class="edu-year">📅 Jan 2022 – Present &nbsp;·&nbsp; Expected 2026</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── SKILLS ───────────────────────────────────── -->
+    <div id="skills" style="background:var(--bg2);">
+      <div class="skills-inner">
+        <div class="section-label">What I Know</div>
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+
+          <!-- Software & Tools -->
+          <div class="skill-group reveal">
+            <div class="skill-group-title">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              Software &amp; Tools
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span class="skill-bar-name">Microsoft Excel (Advanced)</span><span class="skill-bar-pct">90%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="90"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span class="skill-bar-name">SolidWorks</span><span class="skill-bar-pct">80%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="80"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span class="skill-bar-name">AutoCAD</span><span class="skill-bar-pct">75%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="75"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span class="skill-bar-name">CATIA</span><span class="skill-bar-pct">65%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="65"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span class="skill-bar-name">PowerPoint / Canva</span><span class="skill-bar-pct">85%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="85"></div></div>
+            </div>
+          </div>
+
+          <!-- Industrial & Analytical -->
+          <div class="skill-group reveal" style="transition-delay:0.1s">
+            <div class="skill-group-title">
+              <i class="fa-solid fa-industry"></i>
+              Industrial &amp; Analytical
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Lean Manufacturing</span>
+              <span class="skill-tag">Six Sigma</span>
+              <span class="skill-tag">Process Optimization</span>
+              <span class="skill-tag">Operations Research</span>
+              <span class="skill-tag">Statistical Analysis</span>
+              <span class="skill-tag">Workflow Analysis</span>
+              <span class="skill-tag">Supply Chain Modelling</span>
+              <span class="skill-tag">TaRA (Task Risk Assessment)</span>
+              <span class="skill-tag">MCDM</span>
+            </div>
+          </div>
+
+          <!-- Programming & Analytics -->
+          <div class="skill-group reveal" style="transition-delay:0.2s">
+            <div class="skill-group-title">
+              <i class="fa-solid fa-code"></i>
+              Programming &amp; Analytics
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span class="skill-bar-name">Python (Data Analysis)</span><span class="skill-bar-pct">78%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="78"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span class="skill-bar-name">Process Simulation</span><span class="skill-bar-pct">72%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="72"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span class="skill-bar-name">Machine Learning Basics</span><span class="skill-bar-pct">55%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="55"></div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── EXPERIENCE ───────────────────────────────── -->
+    <section id="experience">
+      <div class="section-label">Work History</div>
+      <h2 class="section-title">Experience</h2>
+      <div class="accordion reveal">
+        <div class="acc-item open">
+          <div class="acc-header" onclick="toggleAcc(this)">
+            <div class="acc-icon-box"><i class="fa-solid fa-factory"></i></div>
+            <div class="acc-meta">
+              <div class="acc-title">Industrial Attachment — COATS Bangladesh</div>
+              <div class="acc-subtitle">Engineering Department · Chattogram Plant</div>
+            </div>
+            <div class="acc-date">Nov 2025 – Dec 2025</div>
+            <i class="fa-solid fa-chevron-down acc-chevron"></i>
+          </div>
+          <div class="acc-body">
+            <div class="acc-content">
+              <ul>
+                <li>Analysed production workflow and identified critical process bottlenecks on the manufacturing floor.</li>
+                <li>Assisted in the TaRA (Task Risk Assessment) improvement initiative, contributing risk mitigation recommendations.</li>
+                <li>Used Microsoft Excel for process performance evaluation, tracking KPIs across shifts.</li>
+                <li>Replaced text-based work instructions with intuitive pictorial instructions, improving operator efficiency.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Workflow Analysis</span>
+                <span class="tag">Risk Assessment</span>
+                <span class="tag">Excel</span>
+                <span class="tag">Process Documentation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PROJECTS ─────────────────────────────────── -->
+    <section id="projects" style="background:var(--bg2);max-width:unset;padding:90px 8%;">
+      <div style="max-width:1200px;margin:0 auto;">
+        <div class="section-label">What I've Built</div>
+        <h2 class="section-title">Projects</h2>
+        <div class="accordion reveal">
+          <div class="acc-item open">
+            <div class="acc-header" onclick="toggleAcc(this)">
+              <div class="acc-icon-box"><i class="fa-solid fa-gear"></i></div>
+              <div class="acc-meta">
+                <div class="acc-title">Portable Spray Machine Design &amp; Process Optimization</div>
+                <div class="acc-subtitle">Product Design · Manufacturing Engineering</div>
+              </div>
+              <div class="acc-date">Academic Project</div>
+              <i class="fa-solid fa-chevron-down acc-chevron"></i>
+            </div>
+            <div class="acc-body">
+              <div class="acc-content">
+                <ul>
+                  <li>Designed the full machine assembly using SolidWorks with precise part modelling and assembly constraints.</li>
+                  <li>Conducted cost optimization and material analysis to minimize production cost without compromising durability.</li>
+                  <li>Applied Lean principles for workflow improvement, reducing non-value-added steps in the manufacturing process.</li>
+                  <li>Achieved measurable improvement in operational efficiency through systematic process redesign.</li>
+                </ul>
+                <div class="tag-row">
+                  <span class="tag">SolidWorks</span>
+                  <span class="tag">Lean Manufacturing</span>
+                  <span class="tag">Cost Analysis</span>
+                  <span class="tag">Material Science</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── RESEARCH ─────────────────────────────────── -->
+    <section id="research">
+      <div class="section-label">Academic Research</div>
+      <h2 class="section-title">Research</h2>
+      <div class="reveal">
+        <div class="research-card">
+          <div class="edu-badge" style="margin-bottom:0"><i class="fa-solid fa-flask" style="font-size:0.65rem;margin-right:4px"></i> Research Paper</div>
+          <h3>Comprehensive Evaluation of Sentiment Analysis Models for Bengali Rumor Text Using MCDM</h3>
+          <p>
+            This research investigates the application of Multi-Criteria Decision Making (MCDM) methodologies to evaluate
+            and compare Natural Language Processing (NLP) sentiment analysis models trained on Bengali rumor text datasets.
+            The study contributes to misinformation detection by identifying the most effective model through
+            structured quantitative evaluation metrics.
+          </p>
+          <div class="tag-row" style="margin-top:20px">
+            <span class="tag">NLP</span>
+            <span class="tag">MCDM</span>
+            <span class="tag">Sentiment Analysis</span>
+            <span class="tag">Bengali Language</span>
+            <span class="tag">Machine Learning</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ACHIEVEMENTS & CERTIFICATIONS ────────────── -->
+    <section id="achievements" style="background:var(--bg2);max-width:unset;padding:90px 8%;">
+      <div style="max-width:1200px;margin:0 auto;">
+        <div class="section-label">Recognition &amp; Learning</div>
+        <h2 class="section-title">Achievements &amp; Certifications</h2>
+        <div class="ach-grid reveal">
+
+          <div class="ach-card gold">
+            <div class="ach-icon gold-bg"><i class="fa-solid fa-trophy"></i></div>
+            <div>
+              <h4>ISCEA Case Competition 2025</h4>
+              <p>Awarded <strong style="color:var(--gold)">70% Scholarship</strong> — Bangladesh Round.<br>
+              Organized by International Supply Chain Education Alliance (ISCEA).</p>
+            </div>
+          </div>
+
+          <div class="ach-card">
+            <div class="ach-icon blue-bg"><i class="fab fa-python"></i></div>
+            <div>
+              <h4>Crash Course on Python</h4>
+              <p>Certified by <strong style="color:var(--text)">Google</strong> via Coursera · 2025</p>
+            </div>
+          </div>
+
+          <div class="ach-card">
+            <div class="ach-icon teal-bg"><i class="fa-solid fa-table"></i></div>
+            <div>
+              <h4>Excel Skills for Business</h4>
+              <p>Certified by <strong style="color:var(--text)">Macquarie University</strong> via Coursera · 2025</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ──────────────────────────────────── -->
+    <div id="contact" style="background:var(--bg2);padding:90px 8% 0;">
+      <div style="max-width:1200px;margin:0 auto;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-bottom:80px;align-items:center;">
+
+          <div class="reveal">
+            <div class="section-label">Let's Connect</div>
+            <h2 class="contact-info" style="font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;color:var(--white);margin-bottom:16px;">Open to opportunities<br>in supply chain &amp; data.</h2>
+            <p style="color:var(--muted);margin-bottom:32px;">Whether it's an internship, collaboration, or just a conversation about logistics and analytics — I'd love to hear from you.</p>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <a href="mailto:32anikkumarpaul@gmail.com" class="contact-link">
+                <i class="fa-solid fa-envelope"></i> 32anikkumarpaul@gmail.com
+              </a>
+              <a href="https://linkedin.com/in/anik32" target="_blank" class="contact-link">
+                <i class="fab fa-linkedin-in"></i> linkedin.com/in/anik32
+              </a>
+              <a href="tel:+8801975418822" class="contact-link">
+                <i class="fa-solid fa-phone"></i> +880 1975 418822
+              </a>
+              <span class="contact-link" style="cursor:default">
+                <i class="fa-solid fa-location-dot"></i> Dhaka, Bangladesh
+              </span>
+            </div>
+          </div>
+
+          <div class="reveal" style="transition-delay:0.15s">
+            <div style="background:var(--panel);border:1px solid rgba(0,212,180,0.2);border-radius:var(--radius-lg);padding:36px;">
+              <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;color:var(--white);margin-bottom:12px;">
+                <span class="pulse-dot"></span>Currently Available
+              </h3>
+              <p style="color:var(--muted);font-size:0.88rem;margin-bottom:24px;">Seeking internship and entry-level roles in these areas:</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;">
+                <span class="avail-tag">Supply Chain Analytics</span>
+                <span class="avail-tag">Operations Research</span>
+                <span class="avail-tag">Data Analytics</span>
+                <span class="avail-tag">Process Optimization</span>
+                <span class="avail-tag">Logistics</span>
+              </div>
+              <a class="btn-primary" href="mailto:32anikkumarpaul@gmail.com" style="width:100%;justify-content:center;text-decoration:none;">
+                <i class="fa-solid fa-paper-plane"></i> Send a Message
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ─── FOOTER ───────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div style="font-size:0.82rem;color:var(--muted)">
+        <strong style="color:var(--text)">Anik Kumar Paul</strong> &nbsp;·&nbsp;
+        Dhaka, Bangladesh &nbsp;·&nbsp;
+        <a href="mailto:32anikkumarpaul@gmail.com" style="color:var(--muted)">32anikkumarpaul@gmail.com</a>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;">
+        <a href="https://linkedin.com/in/anik32" target="_blank" style="color:var(--muted);font-size:0.82rem;transition:color 0.3s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <span style="color:var(--border)">|</span>
+        <span style="font-size:0.78rem;color:var(--muted)">© 2025 Anik Kumar Paul. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── BACK TO TOP ──────────────────────────────── -->
+  <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ─── SCRIPTS ─────────────────────────────────── -->
+  <script>
+    // ── Announcement close ──────────────────────────
+    document.getElementById('ann-close').addEventListener('click', () => {
+      const ann = document.getElementById('announcement');
+      ann.style.display = 'none';
+      document.getElementById('navbar').classList.add('no-banner');
+      document.querySelector('main').style.paddingTop = '64px';
+    });
+
+    // ── Hamburger ───────────────────────────────────
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // ── Smooth active nav links ─────────────────────
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (window.scrollY >= top) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+      });
+
+      // Back-to-top visibility
+      document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+    });
+
+    // ── Accordion ───────────────────────────────────
+    function toggleAcc(header) {
+      const item = header.closest('.acc-item');
+      item.classList.toggle('open');
+    }
+
+    // ── Scroll Reveal ───────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // Trigger skill bars
+          const bars = e.target.querySelectorAll('.skill-bar-fill');
+          bars.forEach(bar => {
+            bar.style.width = bar.dataset.pct + '%';
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
